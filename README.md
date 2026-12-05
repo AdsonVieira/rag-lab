@@ -1,7 +1,5 @@
 # RAG Lab — RAG na prática
 
-Laboratório interativo para uma aula de 90 minutos sobre **RAG (Retrieval-Augmented Generation)**. A aplicação guia o aluno por 6 capítulos navegáveis, com diagramas, simulações funcionais e um painel de contexto didático — sem depender de slides ou documentação estática.
-
 ## Como executar
 
 ```bash
