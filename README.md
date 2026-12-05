@@ -54,3 +54,13 @@ Todas as "respostas de IA" desta aplicação são **simuladas com dados locais p
 ## Stack
 
 React + TypeScript + Vite, Tailwind CSS v4, Framer Motion, React Flow, React Router, lucide-react.
+
+## 🤝 Participe: vamos tornar o Laboratório interativo (Capítulo 5) de verdade
+
+O Capítulo 5 hoje é **100% simulado**: o chatbot responde com base em um conjunto fixo de perguntas e respostas pré-escritas (`chapter05.qaFixtures.ts`), identificado por correspondência de palavras-chave — não há chunking real, embeddings reais, busca semântica real, nem chamada a um LLM de verdade. Documentos adicionados pelo aluno são só listados na tela, mas nenhuma pergunta sobre eles é realmente respondida.
+
+O convite é esse: transformar esse capítulo em um **RAG de verdade**, em conjunto, através de [issues pequenas e independentes](https://github.com/AdsonVieira/rag-lab/issues?q=is%3Aissue+is%3Aopen+label%3Alaboratorio-interativo) (label `laboratorio-interativo`). Cada issue cobre uma parte isolada — upload de documentos, busca semântica, geração de resposta pelo LLM, histórico persistente, estados de erro — então vários alunos podem colaborar ao mesmo tempo, em partes diferentes, sem pisar no trabalho um do outro.
+
+**Decisão de arquitetura já tomada** (vale para todas as issues): cada aluno usa a **própria chave de API da OpenAI**, colada em um campo de configurações e guardada só no `localStorage` do navegador — a chamada à API é feita direto do navegador, sem backend novo. Isso mantém o projeto como uma SPA Vite pura e é adequado para um laboratório didático como este (⚠️ não é um padrão recomendado para produção — lá a chave ficaria em um servidor).
+
+Quer ajudar? Veja a lista de issues abertas, escolha uma que ainda não tenha ninguém atribuído, e comente para avisar que está começando.
