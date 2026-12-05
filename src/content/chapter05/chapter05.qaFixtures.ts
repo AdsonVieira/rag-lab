@@ -59,6 +59,52 @@ Pergunta: Quanto tempo leva para o reembolso ser processado?`,
     confidence: 'alta',
   },
   {
+    id: 'reembolso-despesas-elegiveis',
+    question: 'Quais despesas são reembolsáveis em uma viagem?',
+    matchKeywords: ['despesas reembolsaveis', 'despesas elegiveis', 'o que e reembolsavel', 'posso reembolsar'],
+    retrievedChunks: [
+      {
+        documentId: 'politica-reembolso',
+        documentTitle: 'Política de Reembolso',
+        chunkIndex: 1,
+        excerpt:
+          'Despesas elegíveis incluem transporte, hospedagem e alimentação durante o período da viagem a trabalho. Despesas pessoais, como lavanderia de uso particular ou entretenimento, não são reembolsáveis.',
+      },
+    ],
+    contextSentToLLM: `Use o contexto abaixo para responder à pergunta do usuário.
+
+Contexto (politica-reembolso.md):
+"Despesas elegíveis incluem transporte, hospedagem e alimentação durante o período da viagem a trabalho. Despesas pessoais, como lavanderia de uso particular ou entretenimento, não são reembolsáveis pela empresa."
+
+Pergunta: Quais despesas são reembolsáveis em uma viagem?`,
+    simulatedAnswer:
+      'São reembolsáveis despesas de transporte, hospedagem e alimentação durante a viagem a trabalho. Despesas pessoais, como lavanderia de uso particular ou entretenimento, não são cobertas pela empresa.',
+    confidence: 'alta',
+  },
+  {
+    id: 'reembolso-rejeicao',
+    question: 'O que acontece se minha solicitação de reembolso for rejeitada?',
+    matchKeywords: ['solicitacao rejeitada', 'reembolso recusado', 'reembolso negado', 'pedido rejeitado'],
+    retrievedChunks: [
+      {
+        documentId: 'politica-reembolso',
+        documentTitle: 'Política de Reembolso',
+        chunkIndex: 2,
+        excerpt:
+          'Caso a solicitação seja rejeitada, o funcionário será notificado por e-mail com a justificativa detalhada da recusa.',
+      },
+    ],
+    contextSentToLLM: `Use o contexto abaixo para responder à pergunta do usuário.
+
+Contexto (politica-reembolso.md):
+"Caso a solicitação seja rejeitada, o funcionário será notificado por e-mail com a justificativa detalhada da recusa."
+
+Pergunta: O que acontece se minha solicitação de reembolso for rejeitada?`,
+    simulatedAnswer:
+      'Se a solicitação for rejeitada, você recebe uma notificação por e-mail com a justificativa detalhada da recusa.',
+    confidence: 'alta',
+  },
+  {
     id: 'ferias-procedimento',
     question: 'Qual é o procedimento para tirar férias?',
     matchKeywords: ['procedimento ferias', 'tirar ferias', 'como solicitar ferias', 'pedir ferias'],
@@ -104,6 +150,51 @@ Pergunta: Posso vender parte das minhas férias?`,
     confidence: 'alta',
   },
   {
+    id: 'ferias-dias-por-ano',
+    question: 'Quantos dias de férias eu tenho por ano?',
+    matchKeywords: ['quantos dias de ferias', 'dias de ferias por ano', 'direito a ferias', 'quantos dias direito'],
+    retrievedChunks: [
+      {
+        documentId: 'politica-ferias',
+        documentTitle: 'Política de Férias',
+        chunkIndex: 0,
+        excerpt: 'Todo funcionário tem direito a 30 dias corridos de férias a cada período aquisitivo de 12 meses trabalhados.',
+      },
+    ],
+    contextSentToLLM: `Use o contexto abaixo para responder à pergunta do usuário.
+
+Contexto (politica-ferias.md):
+"Todo funcionário tem direito a 30 dias corridos de férias a cada período aquisitivo de 12 meses trabalhados, conforme a legislação vigente."
+
+Pergunta: Quantos dias de férias eu tenho por ano?`,
+    simulatedAnswer:
+      'Você tem direito a 30 dias corridos de férias a cada período aquisitivo de 12 meses trabalhados, conforme a legislação vigente.',
+    confidence: 'alta',
+  },
+  {
+    id: 'ferias-fracionamento',
+    question: 'Posso dividir minhas férias em mais de um período?',
+    matchKeywords: ['dividir ferias', 'fracionar ferias', 'fracionamento ferias', 'mais de um periodo'],
+    retrievedChunks: [
+      {
+        documentId: 'politica-ferias',
+        documentTitle: 'Política de Férias',
+        chunkIndex: 2,
+        excerpt:
+          'É permitido o fracionamento das férias em até três períodos, desde que um deles não seja inferior a 14 dias corridos.',
+      },
+    ],
+    contextSentToLLM: `Use o contexto abaixo para responder à pergunta do usuário.
+
+Contexto (politica-ferias.md):
+"É permitido o fracionamento das férias em até três períodos, desde que um deles não seja inferior a 14 dias corridos."
+
+Pergunta: Posso dividir minhas férias em mais de um período?`,
+    simulatedAnswer:
+      'Sim. É permitido fracionar as férias em até três períodos, desde que pelo menos um deles tenha 14 dias corridos ou mais.',
+    confidence: 'alta',
+  },
+  {
     id: 'seguranca-senha',
     question: 'Com que frequência devo trocar minha senha corporativa?',
     matchKeywords: ['trocar senha', 'frequencia senha', 'senha corporativa', 'quando trocar senha'],
@@ -145,6 +236,51 @@ Contexto (politica-seguranca.md):
 Pergunta: A empresa exige autenticação em dois fatores?`,
     simulatedAnswer:
       'Sim, a autenticação multifator (MFA) é obrigatória em todos os sistemas corporativos, incluindo e-mail, VPN e ferramentas internas.',
+    confidence: 'alta',
+  },
+  {
+    id: 'seguranca-dispositivo-pessoal',
+    question: 'Posso usar meu notebook pessoal para acessar o e-mail da empresa?',
+    matchKeywords: ['notebook pessoal', 'dispositivo pessoal', 'celular pessoal', 'acessar email pessoal'],
+    retrievedChunks: [
+      {
+        documentId: 'politica-seguranca',
+        documentTitle: 'Política de Segurança',
+        chunkIndex: 2,
+        excerpt:
+          'Dispositivos pessoais (notebooks, celulares) podem acessar e-mail corporativo apenas através do aplicativo oficial de gestão de dispositivos móveis (MDM).',
+      },
+    ],
+    contextSentToLLM: `Use o contexto abaixo para responder à pergunta do usuário.
+
+Contexto (politica-seguranca.md):
+"Dispositivos pessoais (notebooks, celulares) podem acessar e-mail corporativo apenas através do aplicativo oficial de gestão de dispositivos móveis (MDM)."
+
+Pergunta: Posso usar meu notebook pessoal para acessar o e-mail da empresa?`,
+    simulatedAnswer:
+      'Sim, mas apenas através do aplicativo oficial de gestão de dispositivos móveis (MDM) da empresa — o acesso direto por fora desse aplicativo não é permitido.',
+    confidence: 'alta',
+  },
+  {
+    id: 'seguranca-perda-crache',
+    question: 'O que fazer se eu perder meu crachá de acesso?',
+    matchKeywords: ['perder cracha', 'perda de cracha', 'cracha perdido', 'roubo de cracha'],
+    retrievedChunks: [
+      {
+        documentId: 'politica-seguranca',
+        documentTitle: 'Política de Segurança',
+        chunkIndex: 2,
+        excerpt: 'Em caso de perda ou roubo do crachá de acesso, o funcionário deve comunicar o setor de segurança patrimonial imediatamente.',
+      },
+    ],
+    contextSentToLLM: `Use o contexto abaixo para responder à pergunta do usuário.
+
+Contexto (politica-seguranca.md):
+"Em caso de perda ou roubo do crachá de acesso, o funcionário deve comunicar o setor de segurança patrimonial imediatamente."
+
+Pergunta: O que fazer se eu perder meu crachá de acesso?`,
+    simulatedAnswer:
+      'Você deve comunicar imediatamente o setor de segurança patrimonial em caso de perda ou roubo do crachá de acesso.',
     confidence: 'alta',
   },
 ]
