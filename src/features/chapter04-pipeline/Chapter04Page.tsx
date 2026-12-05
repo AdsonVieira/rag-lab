@@ -6,6 +6,7 @@ import { chapter04Content, contextPanelContent } from '../../content/chapter04/c
 import { Tabs } from '../../shared/components/Tabs'
 import { IngestionFlowTab } from './IngestionFlowTab'
 import { QueryFlowTab } from './QueryFlowTab'
+import { FullPipelineCodeExample } from './FullPipelineCodeExample'
 
 const chapter = getChapterBySlug('04-construindo-rag')!
 
@@ -24,6 +25,10 @@ export function Chapter04Page() {
         <Tabs options={FLOW_TABS} activeId={activeFlow} onChange={setActiveFlow} />
         <p className="text-sm text-text-muted">Clique em uma etapa do diagrama para ver os detalhes.</p>
         {activeFlow === 'ingestion' ? <IngestionFlowTab /> : <QueryFlowTab />}
+      </section>
+
+      <section>
+        <FullPipelineCodeExample />
       </section>
     </MainArea>
   )
