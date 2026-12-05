@@ -10,14 +10,16 @@ type Token = { text: string; kind: 'keyword' | 'string' | 'comment' | 'number' |
 
 function tokenizeLine(line: string): Token[] {
   const tokens: Token[] = []
-  const pattern = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)|([^\s])/g
+  const pattern =
+    /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_$][\w$]*)|(\s+)|([^\s])/g
   let match: RegExpExecArray | null
   while ((match = pattern.exec(line))) {
-    const [, comment, str, num, word, other] = match
+    const [, comment, str, num, word, whitespace, other] = match
     if (comment) tokens.push({ text: comment, kind: 'comment' })
     else if (str) tokens.push({ text: str, kind: 'string' })
     else if (num) tokens.push({ text: num, kind: 'number' })
     else if (word) tokens.push({ text: word, kind: KEYWORDS.has(word) ? 'keyword' : 'plain' })
+    else if (whitespace) tokens.push({ text: whitespace, kind: 'plain' })
     else if (other) tokens.push({ text: other, kind: 'plain' })
   }
   return tokens
