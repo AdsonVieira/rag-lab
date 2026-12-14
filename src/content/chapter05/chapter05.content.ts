@@ -7,16 +7,16 @@ export const chapter05Content: ChapterContent = {
     'Chegou a hora de ver o RAG em ação, de ponta a ponta. Faça perguntas sobre as políticas da empresa e observe exatamente quais trechos foram recuperados e como a resposta foi montada.',
 }
 
-export const simulationNotice =
-  'Este laboratório é 100% simulado: as respostas vêm de um conjunto de perguntas e respostas pré-preparado, sem nenhuma chamada a uma IA real.'
+export const labNotice =
+  'A resposta vem de um modelo de verdade. A busca vetorial ainda não escolhe trechos: de propósito, todos os chunks dos documentos entram no prompt. Essa etapa fica para a próxima aula.'
 
 export const contextPanelContent: ContextPanelContent = {
   concept:
-    'Este laboratório simula o comportamento de um assistente com RAG: cada pergunta é comparada com um conjunto de respostas pré-preparadas (fixtures), que já contêm os trechos recuperados e a resposta esperada.',
+    'O laboratório executa o pipeline no servidor: lê os documentos, fatia o texto, monta o prompt e chama um modelo. A busca vetorial é uma interface que, hoje, devolve todos os trechos.',
   whatIsHappening:
-    'Ao enviar uma pergunta, o sistema normaliza o texto e procura por palavras-chave que correspondam a alguma fixture. Se encontrar uma correspondência forte, mostra a resposta simulada; caso contrário, admite que não encontrou informação suficiente.',
+    'Ao enviar uma pergunta, o backend carrega os documentos, divide em chunks e envia todos ao modelo junto com a pergunta. A chave da API fica só no servidor, num arquivo .env.',
   whyThisStep:
-    'Simular o comportamento antes de conectar uma IA real ajuda a validar toda a experiência — desde a interface até a forma de apresentar fontes — sem o custo e a complexidade de uma integração real.',
+    'Com poucos documentos, mandar o contexto inteiro já produz respostas corretas. Quando a base crescer, a turma troca a implementação da busca sem reescrever o resto do pipeline.',
   practicalExample:
-    'Abra "Como a IA chegou a essa resposta?" depois de qualquer pergunta respondida para ver o contexto exato que seria enviado ao LLM.',
+    'Abra "Como a IA chegou a essa resposta?" para ver o prompt real e cada trecho que foi enviado ao modelo.',
 }

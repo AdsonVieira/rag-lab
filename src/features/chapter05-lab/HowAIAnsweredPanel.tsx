@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { ChevronDown, Sparkles } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
-import type { QAFixture } from '../../types/chatbot'
-import { Badge } from '../../shared/components/Badge'
+import type { RagTrace } from '../../types/chatbot'
 import { RetrievedChunksView } from './RetrievedChunksView'
 
-export function HowAIAnsweredPanel({ fixture, question }: { fixture: QAFixture; question: string }) {
+export function HowAIAnsweredPanel({ trace, question }: { trace: RagTrace; question: string }) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -31,8 +30,6 @@ export function HowAIAnsweredPanel({ fixture, question }: { fixture: QAFixture; 
             className="overflow-hidden border-t border-border-subtle"
           >
             <div className="space-y-4 px-4 py-4">
-              <Badge tone="amber">SIMULADO — nenhuma IA real foi usada</Badge>
-
               <div>
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">1. Pergunta original</p>
                 <p className="text-sm text-text-primary">"{question}"</p>
@@ -40,9 +37,9 @@ export function HowAIAnsweredPanel({ fixture, question }: { fixture: QAFixture; 
 
               <div>
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
-                  2. Trechos recuperados e documento de origem
+                  2. Trechos enviados ao modelo e documento de origem
                 </p>
-                <RetrievedChunksView chunks={fixture.retrievedChunks} />
+                <RetrievedChunksView chunks={trace.chunks} />
               </div>
 
               <div>
@@ -50,13 +47,13 @@ export function HowAIAnsweredPanel({ fixture, question }: { fixture: QAFixture; 
                   3. Contexto enviado ao LLM
                 </p>
                 <pre className="whitespace-pre-wrap rounded-lg border border-border-subtle bg-bg-base p-3 font-mono text-[11px] leading-relaxed text-text-secondary">
-                  {fixture.contextSentToLLM || '(nenhum contexto — nenhum trecho relevante foi encontrado)'}
+                  {trace.contextSentToLlm || '(nenhum contexto — nenhum trecho foi enviado)'}
                 </pre>
               </div>
 
               <div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">4. Resposta simulada</p>
-                <p className="text-sm text-text-primary">{fixture.simulatedAnswer}</p>
+                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">4. Resposta do modelo</p>
+                <p className="text-sm text-text-primary">{trace.answer}</p>
               </div>
             </div>
           </motion.div>

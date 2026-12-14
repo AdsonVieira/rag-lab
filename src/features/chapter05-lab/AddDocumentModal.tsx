@@ -1,29 +1,34 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
 import { Button } from '../../shared/components/Button'
-import type { DocumentFixture } from '../../types/chatbot'
+import { addDocument } from './chatApi'
 
 interface Props {
   onClose: () => void
-  onAdd: (document: DocumentFixture) => void
+  onAdded: () => void
 }
 
-export function AddDocumentModal({ onClose, onAdd }: Props) {
+export function AddDocumentModal({ onClose, onAdded }: Props) {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
+  const [isSaving, setIsSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
-  const canSubmit = title.trim().length > 0 && content.trim().length > 0
+  const canSubmit = title.trim().length > 0 && content.trim().length > 0 && !isSaving
 
   const handleSubmit = () => {
     if (!canSubmit) return
-    onAdd({
-      id: `custom-${Date.now()}`,
-      title: title.trim(),
-      fileName: `${title.trim().toLowerCase().replace(/\s+/g, '-')}.md`,
-      category: 'personalizado',
-      content: content.trim(),
-    })
-    onClose()
+    setIsSaving(true)
+    setError(null)
+    void addDocument({ title: title.trim(), content: content.trim() })
+      .then(() => {
+        onAdded()
+        onClose()
+      })
+      .catch((caught: unknown) => {
+        setError(caught instanceof Error ? caught.message : 'Não foi possível adicionar o documento.')
+        setIsSaving(false)
+      })
   }
 
   return (
@@ -60,9 +65,10 @@ export function AddDocumentModal({ onClose, onAdd }: Props) {
             />
           </div>
           <p className="text-xs text-text-muted">
-            Perguntas sobre este documento usarão a resposta padrão de "não encontrado", já que a simulação responde
-            apenas com base em fixtures pré-preparadas.
+            O texto fica na memória do servidor até você reiniciar a simulação ou o processo da API. As próximas
+            perguntas já usam esse conteúdo, junto com os documentos da aula.
           </p>
+          {error && <p className="text-xs text-accent-amber">{error}</p>}
         </div>
 
         <div className="mt-5 flex justify-end gap-2">
@@ -70,7 +76,7 @@ export function AddDocumentModal({ onClose, onAdd }: Props) {
             Cancelar
           </Button>
           <Button variant="primary" onClick={handleSubmit} disabled={!canSubmit}>
-            Adicionar
+            {isSaving ? 'Adicionando...' : 'Adicionar'}
           </Button>
         </div>
       </div>
