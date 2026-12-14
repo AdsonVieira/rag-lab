@@ -1,7 +1,6 @@
 import { Bot, User } from 'lucide-react'
 import { motion } from 'framer-motion'
 import type { ChatMessage } from '../../types/chatbot'
-import { Badge } from '../../shared/components/Badge'
 import { SourceAttributionTag } from './SourceAttributionTag'
 import { HowAIAnsweredPanel } from './HowAIAnsweredPanel'
 
@@ -32,16 +31,17 @@ export function ChatMessageBubble({ message }: { message: ChatMessage }) {
           {message.text}
         </div>
 
-        {!isUser && message.fixture && (
+        {!isUser && message.trace && (
           <>
             <div className="flex flex-wrap items-center gap-1.5">
-              <Badge tone="violet">Simulado</Badge>
-              {message.fixture.retrievedChunks.map((chunk) => (
-                <SourceAttributionTag key={`${chunk.documentId}-${chunk.chunkIndex}`} documentTitle={chunk.documentTitle} />
-              ))}
+              {[...new Map(message.trace.chunks.map((chunk) => [chunk.documentId, chunk.documentTitle])).entries()].map(
+                ([documentId, documentTitle]) => (
+                  <SourceAttributionTag key={documentId} documentTitle={documentTitle} />
+                ),
+              )}
             </div>
             <div className="w-full">
-              <HowAIAnsweredPanel fixture={message.fixture} question={message.question ?? ''} />
+              <HowAIAnsweredPanel trace={message.trace} question={message.question ?? ''} />
             </div>
           </>
         )}
