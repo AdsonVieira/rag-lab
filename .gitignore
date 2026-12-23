@@ -9,6 +9,9 @@ lerna-debug.log*
 
 node_modules
 dist
+
+# Chave do modelo — fica só em server/.env
+.env
 dist-ssr
 *.local
 
